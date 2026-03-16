@@ -261,15 +261,16 @@
 
 EXEC InsertRandomOrder;
 EXEC InsertMetrics;
+--run this to generate data 1 time / to run the stored procedure
+
 drop procedure InsertRandomOrder;
+drop procedure InsertMetrics;
+-- to drop the procedure if needed
 
 select * from orders;
 select * from operations_metrics;
 select * from products;
-
-truncate table operations_metrics
-SELECT COUNT(*) FROM orders;
-
+--to preview updated tables
 
 
 WHILE 1=1
@@ -278,12 +279,10 @@ BEGIN
 EXEC InsertRandomOrder;
 EXEC InsertMetrics;
 
-WAITFOR DELAY '00:00:01'
+WAITFOR DELAY '00:00:03'  --generate data in every 3 sec
 
 END 
-
-select sum(revenue) from orders;
-
+-- use this to generate data in specific intervals
 
 
 
@@ -293,3 +292,6 @@ select sum(revenue) from orders;
 --COUNT(*) AS Orders
 --FROM orders
 --GROUP BY DATEPART(MINUTE, OrderTime)
+
+-- this was used to fix ordertime column to solve issue in line chart for orders per minute
+
